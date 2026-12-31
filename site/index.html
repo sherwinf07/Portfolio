@@ -103,6 +103,7 @@
         <div class="collections">
           <h3>Certifications</h3>
           <div class="cert-row">
+            <img class="cert" src="images/cert-cka.png" alt="Certified Kubernetes Administrator (CKA)" width="600" height="600" loading="lazy">
             <img class="cert" src="images/cert-mcsa.png" alt="Microsoft Certified Solutions Associate (MCSA)" width="220" height="220" loading="lazy">
             <img class="cert" src="images/cert-linux.png" alt="CompTIA Linux+" width="601" height="601" loading="lazy">
             <img class="cert" src="images/cert-security.png" alt="CompTIA Security+" width="601" height="601" loading="lazy">
@@ -120,10 +121,13 @@
           <h3>Expert</h3>
           <ul class="skill-tags">
             <li>Windows Server and Group Policy</li>
-            <li>Red Hat Enterprise Linux (RHEL)</li>
             <li>Hypervisor</li>
             <li>Networking and DNS (BIND9)</li>
             <li>Public Key Infrastructure (PKI)</li>
+            <li>Kubernetes</li>
+            <li>Container Orchestration</li>
+            <li>Cloud-Native Computing</li>
+            <li>Linux System Administration</li>
           </ul>
         </div>
         <div class="skill-level hands-on">
@@ -142,7 +146,6 @@
             <li>SQL database</li>
             <li>SharePoint</li>
             <li>XMPP</li>
-            <li>Kubernetes</li>
             <li>Ansible Automation</li>
             <li>CI/CD</li>
             <li>GitOps with Argo CD</li>
@@ -150,7 +153,6 @@
             <li>Docker</li>
             <li>Podman</li>
             <li>Keycloak (ICAM)</li>
-            <li>Gitea</li>
             <li>Data-centric security</li>
             <li>Harbor</li>
             <li>Trivy</li>
@@ -169,6 +171,8 @@
             <li>VPN</li>
             <li>Cloudflare CDN</li>
             <li>Synology</li>
+            <li>HTML</li>
+            <li>CSS</li>
           </ul>
         </div>
         <div class="skill-level">
@@ -179,8 +183,6 @@
             <li>Grafana</li>
             <li>Terraform</li>
             <li>Microsoft 365</li>
-            <li>HTML</li>
-            <li>CSS</li>
             <li>Python</li>
             <li>JavaScript</li>
           </ul>
@@ -252,8 +254,12 @@
         <h2 class="cert-title">Certifications</h2>
         <ul class="cert-list">
           <li>
-            <div class="cert-name">Microsoft Certified Solutions Associate (MCSA) Windows Server 2016</div>
-            <div class="cert-meta">Microsoft (11/2019)</div>
+            <div class="cert-name">Certified Kubernetes Administrator (CKA)</div>
+            <div class="cert-meta">The Linux Foundation (issued 12/30/2026, expires 12/29/2028)</div>
+          </li>
+          <li>
+            <div class="cert-name">Microsoft Certified Solutions Associate 2016 (MCSA)</div>
+            <div class="cert-meta">Microsoft (issued 11/2019)</div>
           </li>
           <li>
             <div class="cert-name">CompTIA Linux+</div>
@@ -395,11 +401,11 @@
       event.preventDefault();
       const data = new FormData(contactForm);
       if (!data.get('cf-turnstile-response')) {
-        formStatus.textContent = 'Please complete the verification and try again.';
+        formStatus.textContent = 'One last check: prove you\'re human, then launch it.';
         return;
       }
       submitButton.disabled = true;
-      formStatus.textContent = 'Sending...';
+      formStatus.textContent = 'Transmitting... your message is on its way through the wires.';
       try {
         const response = await fetch(contactForm.action, {
           method: 'POST',
@@ -409,10 +415,10 @@
         const result = await response.json();
         if (!response.ok || result.ok !== true) throw new Error('Submission was not accepted');
         contactForm.reset();
-        formStatus.textContent = 'Thanks! Your message was accepted by Formspree.';
+        formStatus.textContent = 'Signal received! Your message is in my inbox, and I\'ll reply soon.';
       } catch (error) {
         console.error('Contact form submission failed:', error);
-        formStatus.textContent = 'Sorry, something went wrong. Please try again.';
+        formStatus.textContent = 'Signal lost somewhere in the stack. Give it another try in a moment.';
       } finally {
         submitButton.disabled = false;
         if (window.turnstile) window.turnstile.reset();
